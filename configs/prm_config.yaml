@@ -1,0 +1,8 @@
+prm:
+  # Path to a trained PRM checkpoint (from scripts/train_prm.py).
+  # If this path does not exist, run_reward_hacking.py will skip the
+  # PRMGuided experiment and run only HackableReward + UtilizationReward.
+  checkpoint_path: "./checkpoints/prm-v1/final"
+  model_name: "Qwen/Qwen2.5-1.5B-Instruct"
+  # Blend weight: final_reward = alpha * outcome_reward + (1 - alpha) * prm_score
+  alpha: 0.4

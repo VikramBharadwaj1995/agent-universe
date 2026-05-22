@@ -1,0 +1,34 @@
+model:
+  name: "Qwen/Qwen2.5-1.5B-Instruct"
+  output_dir: "./checkpoints/agent-universe-v1"
+
+data:
+  gsm8k_max_samples: 5000
+  split: "train"
+
+# Shared training params
+training:
+  num_epochs: 2
+  batch_size: 1
+  grad_accum: 8
+  lr: 1.0e-5
+  max_new_tokens: 512
+  temperature: 0.8
+
+# GRPO-specific params
+grpo:
+  num_generations: 4       # Group size G (rollouts per prompt)
+
+# PPO-specific params
+ppo:
+  clip_range: 0.2          # Policy clipping
+  clip_range_vf: 0.2       # Value function clipping
+  vf_coef: 0.1             # Value loss coefficient
+  kl_coef: 0.05            # KL penalty coefficient
+  gamma: 1.0               # Discount factor (1.0 = no discounting)
+  lam: 0.95                # GAE lambda
+  ppo_epochs: 4            # PPO inner optimization epochs per batch
+  max_grad_norm: 1.0       # Gradient clipping
+
+env:
+  max_turns: 8
